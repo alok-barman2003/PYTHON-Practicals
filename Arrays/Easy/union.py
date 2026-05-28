@@ -1,0 +1,35 @@
+# union of two sorted arrray
+
+def join (arr1, arr2) :
+    union = []
+    i= 0      # arr1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    j= 0      # arr2 = [2, 3, 4, 4, 5, 11, 12]
+    while i < len(arr1) and j < len(arr2):
+        if arr1[i] <= arr2[j]:
+            if len(union) == 0 or union[-1] != arr1[i] :               
+                union.append(arr1[i])
+            i +=1 
+     
+        else:   # case 3
+           if len(union) == 0 or union[-1] != arr2[j] :      
+              union.append(arr2[j])
+           j +=1
+          
+
+    while i < len(arr1) :  # if any element left in arr1
+        if union[-1] != arr1[i]:
+            union.append(arr1[i])
+            i+=1
+        
+    while j < len(arr2) :  # if any element left in arr2
+        if union[-1] != arr2[j]:
+            union.append(arr2[j])
+            j+=1
+
+    return union
+
+arr1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+arr2 = [2, 3, 4, 4, 5, 11, 12]
+
+union = join (arr1, arr2)
+print(union)
